@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>After Fight Conversation 💛</title>
+  <style>
+    /* Full page gradient background */
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #fdf0f5, #ffe6f0, #ffb6c1);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    /* Chat container styling */
+    .chat-container {
+      width: 400px;
+      max-width: 90%;
+      background-color: rgba(255, 255, 255, 0.95);
+      border-radius: 20px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    .chat-header {
+      background-color: #d6336c;
+      color: white;
+      padding: 15px;
+      font-size: 20px;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    /* Chat area */
+    .chat-body {
+      padding: 15px;
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Chat bubbles */
+    .bubble {
+      padding: 12px 15px;
+      border-radius: 25px;
+      margin: 10px 0;
+      max-width: 75%;
+      word-wrap: break-word;
+      position: relative;
+      animation: fadeIn 0.3s;
+    }
+
+    .bubble .time {
+      display: block;
+      font-size: 10px;
+      color: #555;
+      margin-top: 5px;
+      text-align: right;
+    }
+
+    .question {
+      background-color: #ffe6f0;
+      align-self: flex-start;
+      border-left: 5px solid #d6336c;
+    }
+
+    .answer {
+      background-color: #d6336c;
+      color: white;
+      align-self: flex-end;
+      border-right: 5px solid #b31b4a;
+    }
+
+    /* Input area */
+    .input-container {
+      display: flex;
+      padding: 10px;
+      background-color: rgba(253,240,245,0.9);
+    }
+
+    .input-container textarea {
+      flex: 1;
+      padding: 10px;
+      border-radius: 20px;
+      border: 1px solid #ccc;
+      resize: none;
+      font-size: 14px;
+      margin-right: 10px;
+    }
+
+    .input-container button {
+      padding: 10px 15px;
+      border-radius: 20px;
+      border: none;
+      cursor: pointer;
+      background-color: #4CAF50;
+      color: white;
+      font-size: 14px;
+    }
+
+    /* Fade in animation */
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+  </style>
+</head>
+<body>
+
+<div class="chat-container">
+  <div class="chat-header">After Fight Conversation 💛</div>
+  <div class="chat-body" id="chatBody"></div>
+  <div class="input-container">
+    <textarea id="answerBox" placeholder="Type your answer..." rows="2"></textarea>
+    <button onclick="submitAnswer()">Send</button>
+  </div>
+</div>
+
+<script>
+const steps = [
+  "💌 How are you feeling right now?",
+  "📝 What would you like to say to me honestly?",
+  "💛 Do you understand my feelings?",
+  "🤔 Do you think we both could have handled this better? (Yes/Maybe/Not sure)",
+  "🔄 What would you do differently next time?",
+  "✨ What do you expect from me in such situations?",
+  "💖 What is one thing you don’t want to lose between us? (Respect/Care/Love)",
+  "⏮ If we restart that moment, what would you change?",
+  "❤️ How do you feel about our relationship right now? (I care deeply / I’m confused / I need time / I feel distant)",
+  "💌 What do you want to say to me from your heart?"
+];
+
+let step = 0;
+const chatBody = document.getElementById('chatBody');
+
+// Add a bubble
+function addBubble(text, type) {
+  const div = document.createElement('div');
+  div.className = `bubble ${type}`;
+  const time = new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+  div.innerHTML = text + `<span class="time">${time}</span>`;
+  chatBody.appendChild(div);
+  chatBody.scrollTop = chatBody.scrollHeight;
+}
+
+// Show first question immediately
+function showQuestion() {
+  if(step < steps.length) addBubble(steps[step], 'question');
+}
+showQuestion();
+
+// Send answer
+function submitAnswer() {
+  const answerBox = document.getElementById('answerBox');
+  const answer = answerBox.value.trim();
+  if(!answer) return;
+  addBubble(answer, 'answer'); // show answer
+  answerBox.value = '';
+  step++;
+  if(step >= steps.length){
+    addBubble("🎉 Thank you for sharing ❤️", 'question');
+    answerBox.disabled = true;
+    document.querySelector('.input-container button').disabled = true;
+    return;
+  }
+  showQuestion(); // show next question
+}
+</script>
+
+</body>
+</html>
